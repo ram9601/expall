@@ -1,0 +1,634 @@
+Expt1)
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class KeyEventApplet extends JFrame implements KeyListener {
+private JLabel label;
+
+public KeyEventApplet() {
+// Set up JFrame properties
+setTitle("Key Event Demo");
+setSize(400, 300);
+setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+setLayout(new FlowLayout());
+
+// Label to display key event status
+label = new JLabel("Press any key...");
+label.setFont(new Font("Arial", Font.BOLD, 16));
+add(label);
+
+// Add KeyListener to the frame
+addKeyListener(this);
+setFocusable(true);
+setVisible(true);
+}
+
+@Override
+public void keyPressed(KeyEvent e) {
+
+label.setText("Key Pressed: " + e.getKeyChar());
+}
+
+@Override
+public void keyReleased(KeyEvent e) {
+label.setText("Key Released: " + e.getKeyChar());
+}
+
+@Override
+public void keyTyped(KeyEvent e) {
+label.setText("Key Typed: " + e.getKeyChar());
+}
+
+public static void main(String[] args) {
+new KeyEventApplet();
+}
+}
+
+
+Expt2)
+import java.awt.*;
+import java.awt.event.*;
+
+public class MouseEventDemo extends Frame implements MouseListener {
+
+public MouseEventDemo() {
+// Frame properties
+setSize(400, 300);
+setTitle("AWT Mouse Event Example");
+setLayout(null);
+setVisible(true); // Initially hidden
+
+// Adding MouseListener to the Frame
+addMouseListener(this);
+}
+
+// Mouse event handlers
+@Override
+public void mouseClicked(MouseEvent e) {
+System.out.println("Mouse Clicked at X:" + e.getX() + " Y:" + e.getY());
+}
+
+@Override
+public void mouseEntered(MouseEvent e) {
+System.out.println("Mouse Entered the Frame");
+setVisible(true); // Make frame visible
+}
+
+@Override
+public void mouseExited(MouseEvent e) {
+System.out.println("Mouse Exited the Frame");
+setVisible(false); // Hide frame
+}
+
+@Override
+public void mousePressed(MouseEvent e) {}
+
+@Override
+public void mouseReleased(MouseEvent e) {}
+
+public static void main(String[] args) {
+new MouseEventDemo();
+}
+}
+
+
+Expt3)
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing. JPanel;
+import javax.swing.JTextField;
+
+public class ReportCards extends JFrame{
+
+	JPanel jp = new JPanel();
+	JLabel lname = new JLabel();
+	JButton bsubmit = new JButton("Submit");
+	JTextField tname = new JTextField(20);
+	JLabel lMath = new JLabel();
+	JTextField tMath = new JTextField(20);
+	JLabel lScience = new JLabel();
+	JTextField tScience = new JTextField(20);
+	JLabel lEnglish = new JLabel();
+	JTextField tEnglish = new JTextField(20);
+
+	public ReportCards()
+	{
+		lname.setText("Enter Name");
+		jp.add(lname);
+		jp.add(tname);
+		lMath.setText("Enter Math Marks");
+		jp.add(lMath);
+		jp.add(tMath);
+		lScience.setText("Enter Science Marks");
+		jp.add(lScience);
+		jp.add( tScience);
+		lEnglish.setText("Enter English Marks");
+		jp.add(lEnglish);
+		jp.add(tEnglish);
+		jp.add(bsubmit);
+		add(jp);
+
+		bsubmit.addActionListener (new ActionListener (){
+			public void actionPerformed(ActionEvent arg0) {
+			String val=tname.getText();
+			JLabel l1 = new JLabel( "Welcome "+val);
+			int sub1 = Integer.parseInt(tMath.getText());
+			int sub2 = Integer.parseInt(tScience.getText());
+			int sub3 = Integer.parseInt(tEnglish.getText());
+			int sum = sub1+sub2+sub3;
+			float average = sum/3;
+			JLabel l2 = new JLabel("Average "+ average);
+			JPanel jip = new JPanel();
+			jip.add(l1);
+			jip.add(l2);
+
+			JFrame inf = new JFrame();
+			inf.setVisible(true);
+			inf.add(jip);
+			inf.setSize(300, 200);
+			}
+		});
+	}
+
+public static void main(String[] args)
+{
+	ReportCards rc = new ReportCards();
+	rc.setSize(300, 400);
+	rc.setVisible(true);
+}
+}
+
+
+Expt4)
+import java.sql.*;  
+public class Database {  
+    public static void main(String[] args) {  
+        try {  
+            Class.forName("com.mysql.jdbc.Driver");  
+            Connection con = DriverManager.getConnection("jdbc:mysql://localhost/sonoo", "root", "root123");  
+            Statement s = con.createStatement();  
+            //s.execute("create table student ( stud_id integer,stud_name varchar(20),stud_address varchar(30) )"); // create a table  
+            s.execute("insert into student values(001,'Arman','Delhi')"); // insert first row into the table   
+            s.execute("insert into student values(002,'Robert','Canada')"); // insert second row into the table   
+            s.execute("insert into student values(003,'Ahuja','Karnal')"); // insert third row into the table   
+            ResultSet rs = s.executeQuery("select * from student");  
+            if (rs != null) // if rs == null, then there is no record in ResultSet to show  
+                while (rs.next()) // By this line we will step through our data row-by-row  
+            {  
+                System.out.println("________________________________________");  
+                System.out.println("Id of the student: " + rs.getString(1));  
+                System.out.println("Name of student: " + rs.getString(2));  
+                System.out.println("Address of student: " + rs.getString(3));  
+                System.out.println("________________________________________");  
+            }  
+            s.close(); // close the Statement to let the database know we're done with it  
+            con.close(); // close the Connection to let the database know we're done with it  
+        } catch (SQLException err) {  
+            System.out.println("ERROR: " + err);  
+        } catch (Exception err) {  
+            System.out.println("ERROR: " + err);  
+        }  
+    }  
+}
+
+
+Expt5)
+one.java
+import java.rmi.*;
+interface one extends Remote
+{
+
+    public int palin(String a) throws RemoteException;
+}
+
+
+two.java
+import java.rmi.*;
+import java.lang.*;
+import java.rmi.server.*;
+public class two extends UnicastRemoteObject implements one
+{
+    public two() throws RemoteException { }
+    public int palin(String a) throws RemoteException
+    {
+        System.out.println("Hello");
+        StringBuffer str = new StringBuffer(a);
+        String str1 = str.toString();
+        System.out.println("Print : " + str1.toString());
+        StringBuffer str2 = str.reverse();
+        System.out.println("Print : " + str2.toString());
+        int b = str1.compareTo(str2.toString());
+        System.out.println("Print : " + b);
+        if (b == 0)
+            return 1;
+        else
+            return 0;
+    }
+}
+
+
+rmiserver.java
+import java.io.*;
+import java.rmi.*;
+import java.net.*;
+public class rmiserver
+{
+    public static void main(String args[]) throws Exception
+    {
+        try
+        {
+            two twox = new two();
+            Naming.bind("palin", twox);
+            System.out.println("Object registered");
+        }
+        catch(Exception e)
+        {
+            System.out.println("Exception" + e);
+        }
+    }
+}
+
+
+rmiclient.java
+import java.io.*;
+import java.rmi.*;
+import java.net.*;
+public class rmiclient
+{
+    public static void main(String args[]) throws Exception
+    {
+        try
+        {
+            String s1 = "rmi://localhost/palin";
+            one onex = (one)Naming.lookup(s1);
+            int m = onex.palin("madam");
+            System.out.println("Print : " + m);
+            if (m == 1)
+            {
+                System.out.println("The given string is a Palindrome");
+            }
+            else
+            {
+                System.out.println("The given string is not a Palindrome");
+            }
+        }
+        catch (Exception e)
+        {
+            System.out.println("Exception" + e);
+        }
+    }
+}
+
+
+Expt6)
+import java.io.*;  
+import java.net.*;  
+public class InetDemo
+{  
+public static void main(String[] args){  
+try
+{  
+InetAddress ip=InetAddress.getByName("www.sinhgad.edu");  
+System.out.println("Host Name: "+ip.getHostName());  
+System.out.println("IP Address: "+ip.getHostAddress());  
+}catch(Exception e){System.out.println(e);}  
+}  
+}  
+
+
+Expt7)
+input.html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Login Page</title>
+</head>
+<body>
+<form method="get" action="HelloServlet">
+<pre>
+Enter your name: <input type="text" name=t1>
+<input type=submit>
+<input type=reset>
+</pre>
+</form>
+</body>
+</html>
+
+HelloServlet.java
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+/**
+ * Servlet implementation class HelloServlet
+ */
+public class HelloServlet extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+    /**
+     * @see HttpServlet#HttpServlet()
+     */
+    public HelloServlet() {
+        super();
+        // TODO Auto-generated constructor stub
+    }
+
+	/**
+	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
+	 */
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		// TODO Auto-generated method stub
+		PrintWriter pw=response.getWriter();
+		String s=request.getParameter("t1");
+		pw.println("<h1>Hello,"+s);
+		pw.close();
+	}
+
+	/**
+	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
+	 */
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		// TODO Auto-generated method stub
+		doGet(request, response);
+	}
+
+}
+
+Expt8)
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+
+public class Databasecreation {
+   static final String DB_URL = "jdbc:mysql://localhost:3306/";
+   static final String USER = "root";
+   static final String PASS = "root123";
+
+
+   public static void main(String[] args) throws ClassNotFoundException {
+      // Open a connection
+      try
+      {
+    	  Class.forName("com.mysql.jdbc.Driver");  
+	   Connection conn=DriverManager.getConnection(  
+			   DB_URL, USER, PASS);  
+	    
+	   Statement stmt=conn.createStatement(); 	      
+         String sql = "CREATE DATABASE STUDENTS2";
+         stmt.executeUpdate(sql);
+         System.out.println("Database created successfully...");   	  
+      } catch (SQLException e) {
+         e.printStackTrace();
+      } 
+   }
+}
+
+
+Tablecreation.java:
+
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+
+public class Tablecreation {
+	   static final String DB_URL = "jdbc:mysql://localhost:3306/STUDENTS2";
+	   static final String USER = "root";
+	   static final String PASS = "root123";
+
+
+   public static void main(String[] args) throws ClassNotFoundException {
+      // Open a connection
+      try
+      {
+    	  Class.forName("com.mysql.jdbc.Driver");  
+	   Connection conn=DriverManager.getConnection(  
+			   DB_URL, USER, PASS);  
+	    
+	   Statement stmt=conn.createStatement(); 			      
+          String sql = "CREATE TABLE REG " +
+                   "(id INTEGER not NULL, " +
+                   " first VARCHAR(255), " + 
+                   " last VARCHAR(255), " + 
+                   " age INTEGER, " + 
+                   " PRIMARY KEY ( id ))"; 
+
+
+         stmt.executeUpdate(sql);
+         System.out.println("Created table in given database...");   	  
+      } catch (SQLException e) {
+         e.printStackTrace();
+      } 
+   }
+}
+
+
+
+
+Insertingdata.java:
+
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+
+public class Insertingdata {
+	   static final String DB_URL = "jdbc:mysql://localhost:3306/STUDENTS2";
+	   static final String USER = "root";
+	   static final String PASS = "root123";
+  public static void main(String[] args) throws ClassNotFoundException {
+     // Open a connection
+try
+      {
+    	  Class.forName("com.mysql.jdbc.Driver");  
+	   Connection conn=DriverManager.getConnection(  
+			   DB_URL, USER, PASS);  
+	    
+	   Statement stmt=conn.createStatement(); 		      
+        // Execute a query
+        System.out.println("Inserting records into the table...");          
+        String sql = "INSERT INTO REG VALUES (100, 'Zara', 'Ali', 18)";
+        stmt.executeUpdate(sql);
+        sql = "INSERT INTO REG VALUES (101, 'Mahnaz', 'Fatma', 25)";
+        stmt.executeUpdate(sql);
+        sql = "INSERT INTO REG VALUES (102, 'Zaid', 'Khan', 30)";
+        stmt.executeUpdate(sql);
+        sql = "INSERT INTO REG VALUES(103, 'Sumit', 'Mittal', 28)";
+        stmt.executeUpdate(sql);
+        System.out.println("Inserted records into the table...");   	  
+     } catch (SQLException e) {
+        e.printStackTrace();
+     } 
+  }
+}
+
+
+
+
+
+
+Displaydata.java:
+
+
+
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+
+public class Insertingdata {
+	   static final String DB_URL = "jdbc:mysql://localhost:3306/STUDENTS2";
+	   static final String USER = "root";
+	   static final String PASS = "root123";
+  public static void main(String[] args) throws ClassNotFoundException {
+     // Open a connection
+try
+      {
+    	  Class.forName("com.mysql.jdbc.Driver");  
+	   Connection conn=DriverManager.getConnection(  
+			   DB_URL, USER, PASS);  
+	    
+	   Statement stmt=conn.createStatement(); 		      
+        // Execute a query
+        System.out.println("Inserting records into the table...");          
+        String sql = "INSERT INTO REG VALUES (100, 'Zara', 'Ali', 18)";
+        stmt.executeUpdate(sql);
+        sql = "INSERT INTO REG VALUES (101, 'Mahnaz', 'Fatma', 25)";
+        stmt.executeUpdate(sql);
+        sql = "INSERT INTO REG VALUES (102, 'Zaid', 'Khan', 30)";
+        stmt.executeUpdate(sql);
+        sql = "INSERT INTO REG VALUES(103, 'Sumit', 'Mittal', 28)";
+        stmt.executeUpdate(sql);
+        System.out.println("Inserted records into the table...");   	  
+     } catch (SQLException e) {
+        e.printStackTrace();
+     } 
+  }
+}
+
+Expt9)
+Hello.jsp
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+pageEncoding="ISO-8859-1"%>
+<%@ page import="java.util.Date" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>JSP - Hello World Tutorial - Programmer Gate</title>
+</head>
+<body>
+<h1>Hello World!</h1>
+<h2>Welcome to JSP</h2>
+<%
+Date date = new Date();
+%>
+<p>The current date and time is: <%= date %></p>
+</body>
+</html>
+
+Expt10)
+index.html
+<html>
+<head>
+<title>Calculator App</title>
+</head>
+<body>
+<form action="CalServlet" method="post" >
+Enter First Number <input type="text" name="txtN1" ><br> Enter Second Number <input
+type="text" name="txtN2" ><br> Select an Operation
+<input type="radio" name="opr" value="+">ADDTION
+<input type="radio" name="opr" value="*">MULTIPLY <input type="radio" name="opr"
+value="/">DIVIDE
+<input type="radio" name="opr" value="-"> Substraction
+<br> <input type="reset">
+<input type="submit" value="Calculate" >
+</form>
+</body>
+</html>
+
+CalServlet.java
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+/**
+
+* Servlet implementation class CalServlet
+*/
+public class CalServlet extends HttpServlet {
+private static final long serialVersionUID = 1L;
+
+/**
+* @see HttpServlet#HttpServlet()
+*/
+public CalServlet() {
+super();
+// TODO Auto-generated constructor stub
+}
+
+/**
+* @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
+*/
+protected void doGet(HttpServletRequest request, HttpServletResponse response) throws
+ServletException, IOException {
+// TODO Auto-generated method stub
+//response.getWriter().append("Served at: ").append(request.getContextPath());
+response.setContentType("text/html;charset=UTF-8");
+PrintWriter out = response.getWriter();
+
+out.println("<html><head><title>Servlet
+CalServlet</title></head><body>"); double n1 =
+Double.parseDouble(request.getParameter("txtN1"));
+
+double n2 = Double.parseDouble(request.getParameter("txtN2"));
+double result =0;
+String opr=request.getParameter("opr");
+
+if(opr.equals("+")) result=n1+n2;
+if(opr.equals("-")) result=n1-n2;
+if(opr.equals("*")) result=n1*n2;
+if(opr.equals("/")) result=n1/n2;
+
+out.println("<h1> Result = "+result);
+out.println("</body></html>");
+
+}
+
+/**
+* @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
+*/
+protected void doPost(HttpServletRequest request, HttpServletResponse response) throws
+ServletException, IOException {
+// TODO Auto-generated method stub
+doGet(request, response);
+}
+
+}
